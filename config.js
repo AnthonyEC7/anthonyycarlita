@@ -68,7 +68,7 @@ window.CONFIG = {
     mostrar: true,
     texto: "Con la bendición de Dios y de nuestros padres",
     padresNovia: ["Sr. Luis Guamanzara", "Sra. Mercedes Cabrera"],
-    padresNovio: ["Sr. Angel Favian Cárdenas", "Sra. Victoria Tuza"],
+    padresNovio: ["Sr. Favian Cárdenas", "Sra. Victoria Tuza"],
     padrinosTitulo: "Nuestros padrinos",
     padrinos: [],   // ✏️ ej. ["Juan y María Pérez", "Luis y Ana Gómez"]  (vacío = no se muestra)
   },
