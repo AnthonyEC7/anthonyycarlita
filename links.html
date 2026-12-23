@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Panel de invitados</title>
+  <style>
+    :root { --vino: #6e1b2e; --rosa: #ecd9dc; }
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; background: #fbf8f6; color: #2d2226; }
+    .wrap { max-width: 920px; margin: auto; padding: 0 18px; }
+    header { padding: 26px 0 6px; }
+    h1 { font-size: 1.45rem; margin: 0 0 4px; color: var(--vino); }
+    h2 { font-size: 1.05rem; margin: 0 0 10px; color: var(--vino); }
+    .resumen { color: #6b5a5f; font-size: .95rem; }
+    .tabs { display: flex; gap: 6px; margin: 16px 0; flex-wrap: wrap; }
+    .tabs button { background: #fff; color: var(--vino); border: 1px solid var(--rosa); }
+    .tabs button.on { background: var(--vino); color: #fff; border-color: var(--vino); }
+    .panel { display: none; } .panel.on { display: block; }
+    .caja { background: #fff; border-radius: 14px; padding: 18px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+    .ayuda { color: #6b5a5f; font-size: .9rem; line-height: 1.5; margin: 0 0 12px; }
+    input[type=search], input[type=text], input[type=number], textarea { width: 100%; padding: 10px 12px; border: 1px solid #dccfd2; border-radius: 10px; font: inherit; }
+    textarea { min-height: 150px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88rem; }
+    button, .btn { border: 0; border-radius: 9px; padding: 9px 13px; font: inherit; font-size: .88rem; cursor: pointer; background: var(--vino); color: #fff; text-decoration: none; white-space: nowrap; display: inline-block; }
+    .sec { background: #f1e6e8; color: #2d2226; }
+    .wa { background: #1f9e57; }
+    .fila { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { background: #fff; border-radius: 12px; padding: 14px; margin-bottom: 10px; display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+    .nom { font-weight: 600; }
+    .pases { color: #6b5a5f; font-size: .85rem; font-weight: 400; }
+    .url { grid-column: 1 / -1; font-size: .8rem; color: #8a777c; word-break: break-all; }
+    .acc { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .ok { color: #1f7a45; font-weight: 600; } .err { color: #b42318; font-weight: 600; }
+    pre { background: #2d2226; color: #f6e7ea; padding: 14px; border-radius: 10px; overflow-x: auto; font-size: .82rem; white-space: pre-wrap; }
+    #aviso { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #2d2226; color: #fff; padding: 8px 16px; border-radius: 99px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+    #aviso.ver { opacity: 1; }
+    @media (max-width: 560px) { li { grid-template-columns: 1fr; } .acc { justify-content: flex-start; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>💌 Panel de invitados</h1>
+      <div class="resumen" id="resumen"></div>
+    </header>
+
+    <div class="tabs">
+      <button class="on" data-tab="enviar">📤 Enviar links</button>
+      <button data-tab="agregar">➕ Agregar invitados</button>
+      <button data-tab="probar">🧪 Probar Google Sheets</button>
+    </div>
+
+    <!-- ENVIAR -->
+    <section class="panel on" id="tab-enviar">
+      <div class="fila" style="margin:0 0 12px">
+        <input type="search" id="buscar" placeholder="Buscar invitado…" style="flex:1;min-width:200px">
+        <button class="sec" id="csv">Descargar lista (CSV)</button>
+      </div>
+      <ul id="lista"></ul>
+    </section>
+
+    <!-- AGREGAR -->
+    <section class="panel" id="tab-agregar">
+      <div class="caja">
+        <h2>1. Escribe tus invitados, uno por línea</h2>
+        <p class="ayuda">Formato: <b>Nombre, pases</b>. Si no pones pases, se asigna 1.<br>
+          Ejemplo:<br><code>Familia Salazar, 4</code><br><code>Tía Rosa y Tío Pepe, 2</code><br><code>Daniel Ortiz</code></p>
+        <textarea id="nuevos" placeholder="Familia Salazar, 4&#10;Tía Rosa y Tío Pepe, 2&#10;Daniel Ortiz"></textarea>
+        <div class="fila"><button id="generar">Generar líneas con código</button></div>
+      </div>
+      <div class="caja" id="resultadoCaja" hidden>
+        <h2>2. Copia esto y pégalo en <code>invitados.js</code></h2>
+        <p class="ayuda">Pégalo debajo de la línea <b>👇 Agrega aquí tus invitados</b> (antes del <code>];</code> final) y guarda. Cada invitado ya tiene un código único.</p>
+        <pre id="resultado"></pre>
+        <div class="fila"><button id="copiarResultado">Copiar todo</button></div>
+      </div>
+    </section>
+
+    <!-- PROBAR -->
+    <section class="panel" id="tab-probar">
+      <div class="caja">
+        <h2>Probar la conexión con Google Sheets</h2>
+        <p class="ayuda" id="estadoUrl"></p>
+        <p class="ayuda">Este botón envía una respuesta de prueba con el nombre <b>"PRUEBA – borrar"</b>. Luego abre tu hoja de Google Sheets: debe aparecer una fila nueva en la pestaña <b>Confirmaciones</b>. Después puedes borrar esa fila.</p>
+        <div class="fila"><button id="probar">Enviar respuesta de prueba</button> <span id="probarRes"></span></div>
+      </div>
+    </section>
+  </div>
+  <div id="aviso"></div>
+
+  <script src="config.js"></script>
+  <script src="invitados.js"></script>
+  <script>
+  (function () {
+    var C = window.CONFIG || {}, L = window.INVITADOS || [];
+    if (C.colores && C.colores.vino) document.documentElement.style.setProperty("--vino", C.colores.vino);
+    var base = location.href.split("?")[0].split("#")[0].replace(/links\.html$/, "");
+    var linkDe = function (g) { return base + "?i=" + encodeURIComponent(g.codigo); };
+    var msgDe = function (g) {
+      return (C.mensajeEnvio || "{link}").replace(/\{nombre\}/g, g.nombre).replace(/\{pases\}/g, g.pases).replace(/\{link\}/g, linkDe(g));
+    };
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    function aviso(t) { var a = document.getElementById("aviso"); a.textContent = t; a.classList.add("ver"); setTimeout(function () { a.classList.remove("ver"); }, 1800); }
+    function copiar(t) {
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(function () { aviso("¡Copiado!"); });
+      else { var ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); aviso("¡Copiado!"); }
+    }
+
+    // Pestañas
+    document.querySelectorAll("[data-tab]").forEach(function (b) {
+      b.onclick = function () {
+        document.querySelectorAll("[data-tab]").forEach(function (x) { x.classList.toggle("on", x === b); });
+        document.querySelectorAll(".panel").forEach(function (p) { p.classList.toggle("on", p.id === "tab-" + b.dataset.tab); });
+      };
+    });
+
+    // Resumen y revisión
+    var total = L.reduce(function (s, g) { return s + (Number(g.pases) || 0); }, 0);
+    var vistos = {}, repetidos = [];
+    L.forEach(function (g) { var k = String(g.codigo).toLowerCase(); if (vistos[k]) repetidos.push(g.codigo); vistos[k] = 1; });
+    document.getElementById("resumen").innerHTML = L.length + " invitaciones · " + total + " pases en total" +
+      (repetidos.length ? ' · <span class="err">⚠️ Códigos repetidos: ' + esc(repetidos.join(", ")) + " (cámbialos en invitados.js)</span>" : "");
+
+    // Lista para enviar
+    function pintar(filtro) {
+      filtro = (filtro || "").toLowerCase();
+      document.getElementById("lista").innerHTML = L.map(function (g, i) {
+        if (filtro && g.nombre.toLowerCase().indexOf(filtro) < 0) return "";
+        return '<li><div class="nom">' + esc(g.nombre) + ' <span class="pases">· ' + g.pases + (g.pases == 1 ? " pase" : " pases") + "</span></div>" +
+          '<div class="acc"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msgDe(g)) + '">Enviar por WhatsApp</a>' +
+          '<button class="sec" data-copiar="' + i + '">Copiar link</button>' +
+          '<button class="sec" data-msg="' + i + '">Copiar mensaje</button>' +
+          '<a class="btn sec" target="_blank" rel="noopener" href="' + esc(linkDe(g)) + '">Ver su invitación</a></div>' +
+          '<div class="url">' + esc(linkDe(g)) + "</div></li>";
+      }).join("") || '<li>No hay invitados con ese nombre.</li>';
+    }
+    pintar();
+    document.getElementById("buscar").addEventListener("input", function (e) { pintar(e.target.value); });
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      if (b.dataset.copiar) copiar(linkDe(L[b.dataset.copiar]));
+      if (b.dataset.msg) copiar(msgDe(L[b.dataset.msg]));
+    });
+    document.getElementById("csv").onclick = function () {
+      var q = function (s) { return '"' + String(s).replace(/"/g, '""') + '"'; };
+      var filas = [["Invitado", "Pases", "Código", "Link", "Mensaje"]].concat(L.map(function (g) { return [g.nombre, g.pases, g.codigo, linkDe(g), msgDe(g)]; }));
+      var blob = new Blob(["﻿" + filas.map(function (r) { return r.map(q).join(","); }).join("\n")], { type: "text/csv;charset=utf-8" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "links-invitados.csv"; a.click();
+    };
+
+    // Generador de invitados
+    var letras = "abcdefghjkmnpqrstuvwxyz23456789";
+    function nuevoCodigo() {
+      var c;
+      do { c = ""; for (var i = 0; i < 5; i++) c += letras[Math.floor(Math.random() * letras.length)]; } while (vistos[c]);
+      vistos[c] = 1; return c;
+    }
+    document.getElementById("generar").onclick = function () {
+      var lineas = document.getElementById("nuevos").value.split("\n").map(function (l) { return l.trim(); }).filter(Boolean);
+      if (!lineas.length) { aviso("Escribe al menos un nombre"); return; }
+      var out = lineas.map(function (l) {
+        var m = l.match(/^(.*?)[,;\t]\s*(\d+)\s*$/);
+        var nombre = (m ? m[1] : l).trim().replace(/"/g, "”"), pases = m ? Number(m[2]) : 1;
+        return '  { codigo: "' + nuevoCodigo() + '", nombre: "' + nombre + '", pases: ' + pases + " },";
+      }).join("\n");
+      document.getElementById("resultado").textContent = out;
+      document.getElementById("resultadoCaja").hidden = false;
+    };
+    document.getElementById("copiarResultado").onclick = function () { copiar(document.getElementById("resultado").textContent); };
+
+    // Probar Sheets
+    var url = (C.confirmacion || {}).sheetsUrl;
+    document.getElementById("estadoUrl").innerHTML = url
+      ? '<span class="ok">✔ Hay una URL de Google Sheets en config.js.</span>'
+      : '<span class="err">✘ Todavía no pegaste la URL de Google Sheets en config.js → confirmacion.sheetsUrl</span>';
+    document.getElementById("probar").onclick = function () {
+      var r = document.getElementById("probarRes");
+      if (!url) { r.innerHTML = '<span class="err">Primero pega la URL en config.js</span>'; return; }
+      r.textContent = "Enviando…";
+      fetch(url, { method: "POST", mode: "no-cors", body: new URLSearchParams({ codigo: "prueba", nombre: "PRUEBA – borrar", asiste: "Sí", cantidad: "1", pases: "1", mensaje: "Respuesta de prueba desde el panel" }) })
+        .then(function () { r.innerHTML = '<span class="ok">Enviado. Revisa tu hoja de Google Sheets.</span>'; })
+        .catch(function () { r.innerHTML = '<span class="err">No se pudo enviar. Revisa la URL y tu internet.</span>'; });
+    };
+  })();
+  </script>
+</body>
+</html>

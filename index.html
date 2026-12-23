@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nuestra boda</title>
+  <meta name="description" content="Anthony & Carlita · 20 de febrero de 2027 · Quinta El Churrinchi, Guayllabamba">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- ✏️ VISTA PREVIA AL COMPARTIR (WhatsApp, Facebook)
+       Cuando la publiquen, cambien SU-USUARIO por su usuario de GitHub en las 2 líneas con https.
+       La imagen es fotos/compartir.jpg (1200x630). -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Anthony & Carlita · ¡Nos casamos!">
+  <meta property="og:description" content="20 de febrero de 2027 · Quinta El Churrinchi, Guayllabamba. Abre tu invitación y confírmanos tu asistencia 💌">
+  <meta property="og:url" content="https://SU-USUARIO.github.io/">
+  <meta property="og:image" content="https://SU-USUARIO.github.io/fotos/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#6e1b2e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="cerrada">
+
+  <!-- ============ SOBRE (PORTADA) ============ -->
+  <section id="pantallaSobre">
+    <p class="mini" id="sobreSubtitulo"></p>
+    <div class="sobre" id="sobre" role="button" tabindex="0" aria-label="Abrir invitación">
+      <div class="sobre-fondo"></div>
+      <div class="carta">
+        <span class="carta-nombres" id="cartaNombres"></span>
+        <span class="mini" id="cartaFecha"></span>
+      </div>
+      <div class="sobre-frente"></div>
+      <div class="solapa"></div>
+      <div class="sello"><span id="selloIniciales"></span></div>
+    </div>
+    <p class="para" id="sobrePara"></p>
+    <p class="mini instruccion" id="sobreInstruccion"></p>
+  </section>
+
+  <main id="contenido">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <p class="mini reveal">Nos casamos</p>
+      <div class="arco reveal"><img id="fotoPortada" alt="Anthony y Carlita"></div>
+      <h1 class="script nombres reveal" id="heroNombres"></h1>
+      <p class="fecha-grande reveal" id="heroFecha"></p>
+      <p class="frase reveal" id="heroFrase"></p>
+      <div class="ramita reveal" data-ramita></div>
+    </section>
+
+    <!-- ============ SALUDO PERSONAL ============ -->
+    <section class="seccion saludo" id="saludo" hidden>
+      <p class="mini reveal">Invitación especial para</p>
+      <h2 class="script reveal" id="saludoNombre"></h2>
+      <div class="pases reveal">
+        <span id="saludoPases"></span>
+        <small id="saludoPasesTxt"></small>
+      </div>
+      <p class="dedicatoria reveal" id="saludoMensaje" hidden></p>
+    </section>
+
+    <!-- ============ BENDICIÓN ============ -->
+    <section class="seccion" id="bendicion">
+      <p class="frase reveal" id="bendicionTexto"></p>
+      <div class="padres reveal">
+        <div><p class="mini">Padres de la novia</p><div id="padresNovia"></div></div>
+        <div><p class="mini">Padres del novio</p><div id="padresNovio"></div></div>
+      </div>
+      <div id="padrinosBloque" class="reveal" hidden>
+        <p class="mini" id="padrinosTitulo"></p>
+        <div id="padrinos"></div>
+      </div>
+    </section>
+
+    <!-- ============ CUENTA REGRESIVA ============ -->
+    <section class="banda">
+      <p class="script reveal">Faltan</p>
+      <div class="cuenta reveal" id="cuenta">
+        <div><span id="cDias">0</span><small>días</small></div>
+        <div><span id="cHoras">00</span><small>horas</small></div>
+        <div><span id="cMin">00</span><small>minutos</small></div>
+        <div><span id="cSeg">00</span><small>segundos</small></div>
+      </div>
+    </section>
+
+    <!-- ============ SAVE THE DATE ============ -->
+    <section class="seccion" id="fecha">
+      <h2 class="script titulo reveal">Save the date</h2>
+      <div class="calendario reveal" id="calendario"></div>
+      <a class="boton boton-linea reveal" id="btnCalendario" target="_blank" rel="noopener">Agregar a mi calendario</a>
+    </section>
+
+    <!-- ============ LUGARES ============ -->
+    <section class="seccion suave" id="lugares">
+      <h2 class="script titulo reveal">¿Dónde y cuándo?</h2>
+      <div class="tarjetas" id="listaEventos"></div>
+      <div class="mapa reveal" id="mapa" hidden></div>
+    </section>
+
+    <!-- ============ HISTORIA ============ -->
+    <section class="seccion" id="historia">
+      <h2 class="script titulo reveal" id="historiaTitulo"></h2>
+      <div class="hitos" id="hitos"></div>
+    </section>
+
+    <!-- ============ ITINERARIO ============ -->
+    <section class="seccion suave" id="itinerario">
+      <h2 class="script titulo reveal">Itinerario</h2>
+      <ol class="itinerario" id="listaItinerario"></ol>
+    </section>
+
+    <!-- ============ VESTIMENTA ============ -->
+    <section class="seccion" id="vestimenta">
+      <div class="icono-grande reveal" data-icono="vestido"></div>
+      <h2 class="script titulo reveal">Código de vestimenta</h2>
+      <p class="etiqueta-grande reveal" id="vestTipo"></p>
+      <p class="parrafo reveal" id="vestNota"></p>
+      <p class="parrafo pequeno reveal" id="vestReservadosTxt"></p>
+      <div class="muestras reveal" id="vestReservados"></div>
+    </section>
+
+    <!-- ============ GALERÍA ============ -->
+    <section class="seccion suave" id="galeria">
+      <h2 class="script titulo reveal" id="galeriaTitulo"></h2>
+      <div class="mosaico" id="mosaico"></div>
+      <div id="subirFotos" class="reveal" hidden>
+        <p class="parrafo" id="subirTexto"></p>
+        <a class="boton" id="subirLink" target="_blank" rel="noopener">Subir mis fotos</a>
+      </div>
+    </section>
+
+    <!-- ============ PLAYLIST ============ -->
+    <section class="seccion" id="playlist">
+      <div class="icono-grande reveal" data-icono="musica"></div>
+      <h2 class="script titulo reveal">Playlist</h2>
+      <p class="parrafo reveal" id="playlistTexto"></p>
+      <a class="boton boton-linea reveal" id="playlistLink" target="_blank" rel="noopener">Sugerir canción</a>
+    </section>
+
+    <!-- ============ REGALOS ============ -->
+    <section class="seccion suave" id="regalos">
+      <div class="icono-grande reveal" data-icono="sobre"></div>
+      <h2 class="script titulo reveal">Regalos</h2>
+      <p class="parrafo reveal" id="regalosTexto"></p>
+      <button class="boton reveal" id="verCuentas">Ver datos bancarios</button>
+      <div class="tarjetas cuentas" id="listaCuentas" hidden></div>
+    </section>
+
+    <!-- ============ CONFIRMACIÓN ============ -->
+    <section class="seccion" id="confirmar">
+      <h2 class="script titulo reveal">Confirma tu asistencia</h2>
+      <p class="parrafo reveal" id="confirmarLimite"></p>
+      <p class="nota reveal" id="confirmarNota" hidden></p>
+      <div class="formulario reveal" id="rsvp"></div>
+    </section>
+
+    <!-- ============ WEDDING PLANNER ============ -->
+    <section class="seccion suave" id="planner">
+      <div class="planner reveal">
+        <div class="planner-avatar" id="plannerInicial"></div>
+        <p class="mini" id="plannerRol"></p>
+        <h2 class="script titulo" id="plannerNombre"></h2>
+        <p class="parrafo" id="plannerTexto"></p>
+        <a class="boton boton-wa" id="plannerLink" target="_blank" rel="noopener"><span data-icono="chat"></span>Escribir por WhatsApp</a>
+      </div>
+    </section>
+
+    <!-- ============ CIERRE ============ -->
+    <footer class="cierre">
+      <div class="cierre-foto" id="cierreFoto"></div>
+      <div class="cierre-texto">
+        <p class="frase" id="cierreFrase"></p>
+        <p class="mini" id="cierreDespedida"></p>
+        <h2 class="script nombres" id="cierreNombres"></h2>
+        <p class="mini" id="cierreFecha"></p>
+        <p class="hashtag" id="cierreHashtag"></p>
+      </div>
+    </footer>
+  </main>
+
+  <a id="waFlotante" target="_blank" rel="noopener" aria-label="Escribir a la wedding planner por WhatsApp" hidden><span data-icono="chat"></span><em id="waFlotanteTxt"></em></a>
+  <button id="musicaBtn" aria-label="Pausar o reproducir música" hidden></button>
+  <audio id="audio" loop preload="none"></audio>
+  <div id="visor" hidden>
+    <button class="visor-cerrar" aria-label="Cerrar">&times;</button>
+    <button class="visor-flecha izq" aria-label="Anterior">&#8249;</button>
+    <img alt="">
+    <button class="visor-flecha der" aria-label="Siguiente">&#8250;</button>
+  </div>
+  <div id="petalos" aria-hidden="true"></div>
+  <div id="aviso" role="status"></div>
+
+  <script src="config.js"></script>
+  <script src="invitados.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
