@@ -112,8 +112,8 @@ window.CONFIG = {
   // icono: anillos | copas | camara | cubiertos | musica | corazon | iglesia
   itinerario: [
     { hora: "15:30", texto: "Ceremonia",           icono: "anillos" },
-    { hora: "16:30", texto: "Sesión de fotos",     icono: "camara" },   // ✏️ confirmar
-    { hora: "17:00", texto: "Recepción y brindis", icono: "copas" },
+    { hora: "17:00", texto: "Sesión de fotos",     icono: "camara" },   // ✏️ confirmar
+    { hora: "17:30", texto: "Recepción y brindis", icono: "copas" },
     { hora: "19:00", texto: "Cena",              icono: "cubiertos" },
     { hora: "20:30", texto: "¡A bailar!",        icono: "musica" },
   ],
@@ -163,7 +163,7 @@ window.CONFIG = {
   // ---------- CONFIRMACIÓN (se guarda en Google Sheets) ----------
   confirmacion: {
     fechaLimite: "2027-02-01",   // AAAA-MM-DD
-    sheetsUrl: "https://script.google.com/macros/s/AKfycb...../exec",   // ⚠️ URL de Apps Script: Implementar → Gestionar implementaciones → Copiar
+    sheetsUrl: "https://script.google.com/macros/s/AKfycbzE4s3CjSW5LVy4eOz-QfoZJSe15bt-qGgka1wHdTimCzJrp5TJYpgn6Daj6b0flaCLSg/exec",   // ⚠️ URL de Apps Script: Implementar → Gestionar implementaciones → Copiar
     whatsapp: "",                // respaldo opcional: número 5939XXXXXXXX
     pasesSinCodigo: 1,           // si alguien abre la invitación sin link personal
     preguntarAlimentacion: true, // pregunta por alergias o restricciones
