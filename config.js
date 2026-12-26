@@ -32,6 +32,7 @@ window.CONFIG = {
     blanco:     "#ffffff",
     marfil:     "#fbf8f6",   // blanco cálido de fondo
     texto:      "#3a2a2e",
+    sello:      "dorado",    // "dorado" | "marfil" | "vino"
   },
 
   // ---------- LETRAS (Google Fonts) ----------
@@ -77,19 +78,14 @@ window.CONFIG = {
   // icono: anillos | copas | iglesia | corazon
   eventos: [
     {
-      titulo: "Ceremonia",
+      titulo: "Ceremonia y Recepción",
       icono: "anillos",
-      hora: "16:00",   // ✏️
+      horarios: [
+        { nombre: "Ceremonia", hora: "15:30" },
+        { nombre: "Recepción", hora: "17:00" },
+      ],
       lugar: "Quinta El Churrinchi",
       direccion: "Calle José Peralta y Simón Rodríguez (a dos cuadras del parque central de Guayllabamba), Guayllabamba – Quito",
-      mapa: "https://www.google.com/maps/search/?api=1&query=Quinta+El+Churrinchi+Guayllabamba",
-    },
-    {
-      titulo: "Recepción",
-      icono: "copas",
-      hora: "17:30",   // ✏️
-      lugar: "Quinta El Churrinchi",
-      direccion: "Guayllabamba – Quito",
       mapa: "https://www.google.com/maps/search/?api=1&query=Quinta+El+Churrinchi+Guayllabamba",
     },
   ],
