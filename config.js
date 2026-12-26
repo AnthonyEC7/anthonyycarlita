@@ -20,7 +20,7 @@ window.CONFIG = {
 
   // ---------- FECHA ----------
   // AAAA-MM-DDTHH:MM:SS  (hora en que empieza la ceremonia, 24 h)
-  fecha: "2027-02-20T16:00:00",          // ✏️ confirma la hora
+  fecha: "2027-02-20T15:30:00",          // inicio de la ceremonia
   zonaHoraria: "America/Guayaquil",
   duracionHoras: 8,                       // para "Agregar al calendario"
 
@@ -69,7 +69,7 @@ window.CONFIG = {
     mostrar: true,
     texto: "Con la bendición de Dios y de nuestros padres",
     padresNovia: ["Sr. Luis Guamanzara", "Sra. Mercedes Cabrera"],
-    padresNovio: ["Sr. Favian Cárdenas", "Sra. Victoria Tuza"],
+    padresNovio: ["Sr. Angel Favian Cárdenas", "Sra. Victoria Tuza"],
     padrinosTitulo: "Nuestros padrinos",
     padrinos: [],   // ✏️ ej. ["Juan y María Pérez", "Luis y Ana Gómez"]  (vacío = no se muestra)
   },
@@ -110,10 +110,10 @@ window.CONFIG = {
 
   // ---------- ITINERARIO ----------
   // icono: anillos | copas | camara | cubiertos | musica | corazon | iglesia
-  itinerario: [   // ✏️ horarios de ejemplo
-    { hora: "15:30", texto: "Ceremonia",         icono: "anillos" },
-    { hora: "17:30", texto: "Sesión de fotos",   icono: "camara" },
-    { hora: "18:00", texto: "Recepción y brindis", icono: "copas" },
+  itinerario: [
+    { hora: "15:30", texto: "Ceremonia",           icono: "anillos" },
+    { hora: "16:30", texto: "Sesión de fotos",     icono: "camara" },   // ✏️ confirmar
+    { hora: "17:00", texto: "Recepción y brindis", icono: "copas" },
     { hora: "19:00", texto: "Cena",              icono: "cubiertos" },
     { hora: "20:30", texto: "¡A bailar!",        icono: "musica" },
   ],
@@ -162,8 +162,8 @@ window.CONFIG = {
 
   // ---------- CONFIRMACIÓN (se guarda en Google Sheets) ----------
   confirmacion: {
-    fechaLimite: "2027-02-01",   // ✏️ AAAA-MM-DD
-    sheetsUrl: "",               // ✏️ URL de Apps Script (ver LEEME.md, paso 5)
+    fechaLimite: "2027-02-01",   // AAAA-MM-DD
+    sheetsUrl: "https://script.google.com/macros/s/AKfycb...../exec",   // ⚠️ URL de Apps Script: Implementar → Gestionar implementaciones → Copiar
     whatsapp: "",                // respaldo opcional: número 5939XXXXXXXX
     pasesSinCodigo: 1,           // si alguien abre la invitación sin link personal
     preguntarAlimentacion: true, // pregunta por alergias o restricciones
