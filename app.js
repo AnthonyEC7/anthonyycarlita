@@ -56,6 +56,18 @@
   var mapa = { vino: "--vino", vinoOscuro: "--vino-osc", rosa: "--rosa", blanco: "--blanco", marfil: "--marfil", texto: "--texto" };
   Object.keys(mapa).forEach(function (k) { if (C.colores && C.colores[k]) raiz.setProperty(mapa[k], C.colores[k]); });
   if (C.colores && C.colores.vino) document.querySelector('meta[name="theme-color"]').content = C.colores.vino;
+  // Color del sello del sobre: "dorado", "marfil" o "vino"
+  var SELLOS = {
+    dorado: { claro: "#f6e3a8", base: "#c9a35a", oscuro: "#8a6a2c", texto: "#4a0f1e", linea: "rgba(74,15,30,.35)" },
+    marfil: { claro: "#ffffff", base: "#f1e9df", oscuro: "#c9b9a6", texto: "#6e1b2e", linea: "rgba(110,27,46,.35)" },
+    vino:   { claro: "#a23a52", base: "#6e1b2e", oscuro: "#4a0f1e", texto: "#f6e7ea", linea: "rgba(255,235,238,.45)" },
+  };
+  var sello = SELLOS[(C.colores && C.colores.sello) || "dorado"] || SELLOS.dorado;
+  raiz.setProperty("--sello-claro", sello.claro);
+  raiz.setProperty("--sello", sello.base);
+  raiz.setProperty("--sello-osc", sello.oscuro);
+  raiz.setProperty("--sello-texto", sello.texto);
+  raiz.setProperty("--sello-linea", sello.linea);
   var F = C.fuentes || {};
   function cargarFuente(nombre, pesos) {
     if (!nombre) return;
@@ -225,7 +237,13 @@
     $("listaEventos").innerHTML = C.eventos.map(function (e) {
       var q = encodeURIComponent([e.lugar, e.direccion].filter(Boolean).join(", "));
       return '<div class="tarjeta reveal"><div class="icono">' + icono(e.icono || "corazon") + "</div>" +
-        "<h3>" + esc(e.titulo) + '</h3><p class="hora">' + esc(e.hora) + '</p><p class="lugar">' + esc(e.lugar) + "</p>" +
+        "<h3>" + esc(e.titulo) + "</h3>" +
+        ((e.horarios || []).length
+          ? '<div class="horarios">' + e.horarios.map(function (h) {
+              return '<div><span class="mini">' + esc(h.nombre) + '</span><span class="hora">' + esc(h.hora) + "</span></div>";
+            }).join("") + "</div>"
+          : '<p class="hora">' + esc(e.hora) + "</p>") +
+        '<p class="lugar">' + esc(e.lugar) + "</p>" +
         '<p class="direccion">' + esc(e.direccion) + '</p><div class="acciones">' +
         '<a class="boton boton-mini" target="_blank" rel="noopener" href="' + esc(e.mapa || "https://www.google.com/maps/search/?api=1&query=" + q) + '">Ver ubicación</a>' +
         '<a class="boton boton-linea boton-mini" target="_blank" rel="noopener" href="https://waze.com/ul?q=' + q + '&navigate=yes">Waze</a></div></div>';

@@ -428,3 +428,20 @@ body.abierta #waFlotante { opacity: 1; transform: none; }
 .cierre-foto::after { background: linear-gradient(to bottom, rgba(74,15,30,0) 62%, var(--vino-osc) 100%); }
 .cierre-texto { padding-bottom: 64px; }
 @media (min-width: 760px) { .cierre-foto { height: 78%; } }
+
+/* Sello con color propio (se elige en config.js → colores.sello) */
+.sello {
+  background: radial-gradient(circle at 35% 30%, var(--sello-claro, #a23a52) 0%, var(--sello, #6e1b2e) 48%, var(--sello-osc, #4a0f1e) 100%);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--sello-osc, #4a0f1e) 70%, transparent), 0 6px 14px rgba(0,0,0,.35),
+    inset 0 2px 4px rgba(255,255,255,.45), inset 0 -3px 6px rgba(0,0,0,.25);
+}
+.sello::before { border-color: var(--sello-linea, rgba(255,235,238,.45)); }
+.sello span { color: var(--sello-texto, #f6e7ea); text-shadow: 0 1px 0 rgba(255,255,255,.35); }
+
+/* Ceremonia y recepción en una sola tarjeta */
+.horarios { display: flex; justify-content: center; margin: .6rem 0 .8rem; }
+.horarios > div { display: flex; flex-direction: column; align-items: center; padding: 0 1.4rem; }
+.horarios > div + div { border-left: 1px solid var(--acento-suave, var(--rosa)); }
+.horarios .mini { color: var(--vino); font-size: .58rem; }
+.horarios .hora { font-size: 2rem; line-height: 1.2; }
