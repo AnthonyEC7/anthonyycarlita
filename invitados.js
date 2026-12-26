@@ -26,7 +26,8 @@ window.INVITADOS = [
 
   // ----- INVITADOS DE ANTHONY -----
   { codigo: "98e8j", nombre: "Papá, Mamá y Michael", pases: 3 },
-  { codigo: "jkkc3", nombre: "Katy, Kevin, Thiago y Moni", pases: 4 },
+  { codigo: "jkkc3", nombre: "Katy, Kevin y Thiago", pases: 3 },
+  { codigo: "c4v5n", nombre: "Mónica Hernández", pases: 1 },
   { codigo: "83vsm", nombre: "Sr. Galo Cárdenas y Sra. Rosa Tuza", pases: 2 },
   { codigo: "ehcmq", nombre: "Sr. Wladimir Cárdenas y Sra.", pases: 2 },
   { codigo: "sbna4", nombre: "Sr. Darwin Cárdenas y Sra. Tania Cabezas", pases: 2 },
@@ -38,6 +39,8 @@ window.INVITADOS = [
   { codigo: "7svvk", nombre: "Hilda Tusa", pases: 1 },
   { codigo: "pca6p", nombre: "Sr. Marcelo Rodríguez y Sra. Elena Granja", pases: 2 },
   { codigo: "dj7mx", nombre: "Fabián Garrido y Sra.", pases: 2 },
+  { codigo: "c4sd9", nombre: "Melisa Vaca y esposo", pases: 2 },
+  { codigo: "zgd2b", nombre: "Alison Pilozo y novio", pases: 2 },
   { codigo: "m9epx", nombre: "Sr. Patricio Jiménez y Sra.", pases: 2 },
 
   // ----- INVITADOS DE CARLITA -----
@@ -47,7 +50,7 @@ window.INVITADOS = [
   { codigo: "whgbb", nombre: "Anita Rosales y esposo", pases: 2 },
   { codigo: "vwxpc", nombre: "Germán Rosales", pases: 1 },
   { codigo: "9h5fz", nombre: "Eliza Vera e hijos", pases: 3 },
-  { codigo: "fshr8", nombre: "Piedad Rosales y familia", pases: 3 },  // ✏️ confirmar número de personas
+  { codigo: "fshr8", nombre: "Piedad Rosales y familia", pases: 5 },
   { codigo: "d8m9k", nombre: "Alex Rosales y acompañante", pases: 2 },
   { codigo: "w3ng4", nombre: "Guadalupe Proaño y acompañantes", pases: 3 },
   { codigo: "6ptw6", nombre: "Daniel Cabrera y esposa", pases: 2 },
