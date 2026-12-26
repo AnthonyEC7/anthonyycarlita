@@ -111,9 +111,9 @@ window.CONFIG = {
   // ---------- ITINERARIO ----------
   // icono: anillos | copas | camara | cubiertos | musica | corazon | iglesia
   itinerario: [   // ✏️ horarios de ejemplo
-    { hora: "16:00", texto: "Ceremonia",         icono: "anillos" },
-    { hora: "17:00", texto: "Sesión de fotos",   icono: "camara" },
-    { hora: "17:30", texto: "Recepción y brindis", icono: "copas" },
+    { hora: "15:30", texto: "Ceremonia",         icono: "anillos" },
+    { hora: "17:30", texto: "Sesión de fotos",   icono: "camara" },
+    { hora: "18:00", texto: "Recepción y brindis", icono: "copas" },
     { hora: "19:00", texto: "Cena",              icono: "cubiertos" },
     { hora: "20:30", texto: "¡A bailar!",        icono: "musica" },
   ],
